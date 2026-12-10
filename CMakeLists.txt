@@ -4,6 +4,13 @@ cmake_policy(VERSION 3.26)
 #cmake_policy(VERSION 3.28)
 
 set(XSTUDIO_GLOBAL_VERSION "1.4.0" CACHE STRING "Version string")
+# Appended to the version that version_atom reports, e.g. "+rv.1", so a client
+# can tell a patched build from a stock one. Must stay empty for upstream builds.
+# XSTUDIO_GLOBAL_VERSION feeds project(VERSION) and must stay numeric.
+set(XSTUDIO_VERSION_SUFFIX "" CACHE STRING "Suffix appended to the version_atom reply")
+if(NOT XSTUDIO_VERSION_SUFFIX STREQUAL "" AND NOT XSTUDIO_VERSION_SUFFIX MATCHES "^[+-][0-9A-Za-z.-]+$")
+    message(FATAL_ERROR "XSTUDIO_VERSION_SUFFIX must be empty or match [+-][0-9A-Za-z.-]+, got \"${XSTUDIO_VERSION_SUFFIX}\"")
+endif()
 set(XSTUDIO_GLOBAL_NAME xStudio)
 
 # set(CMAKE_OSX_DEPLOYMENT_TARGET "14.5" CACHE STRING "Minimum OS X deployment version" FORCE)

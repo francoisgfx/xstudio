@@ -1128,9 +1128,15 @@ template <class Inspector> bool inspect(Inspector &f, HUDElementPosition &x) {
 } // namespace xstudio::plugin
 
 
+// Set by the XSTUDIO_VERSION_SUFFIX CMake cache variable. Clients that include
+// this header without xStudio's build flags get the stock, empty suffix.
+#ifndef XSTUDIO_VERSION_SUFFIX
+#define XSTUDIO_VERSION_SUFFIX ""
+#endif
+
 namespace xstudio::utility {
 inline auto make_get_version_handler() {
-    return [=](version_atom) -> std::string { return PROJECT_VERSION; };
+    return [=](version_atom) -> std::string { return PROJECT_VERSION XSTUDIO_VERSION_SUFFIX; };
 }
 } // namespace xstudio::utility
 
